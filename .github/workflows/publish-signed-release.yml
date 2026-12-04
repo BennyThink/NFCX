@@ -42,10 +42,10 @@ jobs:
       VERSION: ${{ needs.metadata.outputs.version }}
       TAG: ${{ inputs.tag }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag }}
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
@@ -56,7 +56,7 @@ jobs:
           update: false
           install: findutils
       - name: Download SignPath request details
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: NFCX-${{ env.VERSION }}-signpath-request
           run-id: ${{ inputs.build_run_id }}
@@ -99,7 +99,7 @@ jobs:
         run: |
           & ".\build\bin\NFCX-windows-amd64\NFCX.exe" --self-check --json
           scripts/release/package-windows.ps1 -Version $env:VERSION
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NFCX-${{ env.VERSION }}-windows-amd64
           path: dist/NFCX-${{ env.VERSION }}-windows-amd64.zip
@@ -113,27 +113,27 @@ jobs:
       TAG: ${{ inputs.tag }}
       VERSION: ${{ needs.metadata.outputs.version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag }}
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ env.GO_VERSION }}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: NFCX-${{ env.VERSION }}-darwin-arm64
           run-id: ${{ inputs.build_run_id }}
           github-token: ${{ github.token }}
           path: dist
           merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: NFCX-${{ env.VERSION }}-linux-amd64
           run-id: ${{ inputs.build_run_id }}
           github-token: ${{ github.token }}
           path: dist
           merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: NFCX-${{ env.VERSION }}-windows-amd64
           path: dist

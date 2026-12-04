@@ -60,12 +60,12 @@ jobs:
       APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -82,7 +82,7 @@ jobs:
         run: go run ./cmd/nfcx-release set-version -file wails.json -version "$VERSION"
       - name: Restore pinned native runtime cache
         id: native-runtime
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             .cache/toolchain
@@ -96,7 +96,7 @@ jobs:
           make mfoc-build mfcuk-build hardnested-build
       - name: Save pinned native runtime cache
         if: steps.native-runtime.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             .cache/toolchain
@@ -159,7 +159,7 @@ jobs:
       - name: Notarize and staple DMG
         if: env.MACOS_SIGNING_IDENTITY != ''
         run: scripts/release/notarize-macos.sh "$VERSION" NFCX-notary
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NFCX-${{ env.VERSION }}-darwin-arm64
           path: dist/*.dmg
@@ -173,12 +173,12 @@ jobs:
       COMMIT: ${{ needs.metadata.outputs.commit }}
       BUILD_DATE: ${{ needs.metadata.outputs.build_date }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -193,7 +193,7 @@ jobs:
         run: go run ./cmd/nfcx-release set-version -file wails.json -version "$VERSION"
       - name: Restore pinned native runtime cache
         id: native-runtime
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             .cache/toolchain
@@ -207,7 +207,7 @@ jobs:
           make mfoc-build mfcuk-build hardnested-build
       - name: Save pinned native runtime cache
         if: steps.native-runtime.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             .cache/toolchain
@@ -238,7 +238,7 @@ jobs:
         run: scripts/release/package-unix.sh "$VERSION"
       - name: Smoke test AppImage extraction
         run: APPIMAGE_EXTRACT_AND_RUN=1 "dist/NFCX-$VERSION-linux-amd64.AppImage" --self-check --json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NFCX-${{ env.VERSION }}-linux-amd64
           path: |
@@ -258,12 +258,12 @@ jobs:
       SIGNPATH_SIGNING_POLICY_SLUG: test-signing
       SIGNPATH_ARTIFACT_CONFIGURATION_SLUG: nfcx-windows-test-sign
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -289,7 +289,7 @@ jobs:
         run: go run ./cmd/nfcx-release set-version -file wails.json -version $env:VERSION
       - name: Restore pinned native runtime cache
         id: native-runtime
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             .cache/toolchain
@@ -304,7 +304,7 @@ jobs:
           make mfoc-build mfcuk-build hardnested-build
       - name: Save pinned native runtime cache
         if: steps.native-runtime.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             .cache/toolchain
@@ -355,7 +355,7 @@ jobs:
           signing_request_url=${{ steps.submit-windows-binaries-to-signpath.outputs.signing-request-web-url }}
           "@ | Set-Content signpath-request.txt -NoNewline
           Get-Content signpath-request.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NFCX-${{ env.VERSION }}-signpath-request
           path: signpath-request.txt
